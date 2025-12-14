@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software Recommender System - Rekomendasi Alat Produktivitas Digital</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header id="main-header" class="header">
+            <div class="header-content">
+                <h1 class="logo">📱 Software Recommender</h1>
+                <p class="tagline">Temukan Alat Produktivitas Digital yang Sesuai dengan Gaya Kerja Anda</p>
+            </div>
+        </header>
+
+        <!-- Questionnaire Section -->
+        <section id="questionnaire-section" class="questionnaire-section">
+            <div class="card">
+                <h2>Kuesioner Gaya Kerja</h2>
+                <p class="subtitle">Jawab beberapa pertanyaan singkat untuk mendapatkan rekomendasi yang tepat</p>
+                
+                <form id="questionnaire-form">
+                    <!-- Platform Preference -->
+                    <div class="form-group">
+                        <label class="form-label">Platform yang Anda gunakan:</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="platform" value="PC" checked>
+                                <span>💻 PC/Desktop</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="platform" value="Mobile">
+                                <span>📱 Mobile</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="platform" value="Both">
+                                <span>🔄 Keduanya</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 1: Collaboration -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            Seberapa penting kolaborasi tim dalam pekerjaan Anda?
+                        </label>
+                        <div class="slider-group">
+                            <input type="range" name="collaborative" min="0" max="10" value="5" class="slider" id="collab-slider">
+                            <div class="slider-labels">
+                                <span>Individual</span>
+                                <span id="collab-value">5</span>
+                                <span>Kolaboratif</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 2: Visual Preference -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            Seberapa penting elemen visual (board, diagram, grafik) untuk Anda?
+                        </label>
+                        <div class="slider-group">
+                            <input type="range" name="visual" min="0" max="10" value="5" class="slider" id="visual-slider">
+                            <div class="slider-labels">
+                                <span>Teks Saja</span>
+                                <span id="visual-value">5</span>
+                                <span>Sangat Visual</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 3: Complexity -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            Seberapa kompleks fitur yang Anda butuhkan?
+                        </label>
+                        <div class="slider-group">
+                            <input type="range" name="kompleks" min="0" max="10" value="5" class="slider" id="complex-slider">
+                            <div class="slider-labels">
+                                <span>Sederhana</span>
+                                <span id="complex-value">5</span>
+                                <span>Sangat Kompleks</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 4: Note Taking -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            Seberapa penting fitur note-taking dan dokumentasi?
+                        </label>
+                        <div class="slider-group">
+                            <input type="range" name="note-taking" min="0" max="10" value="5" class="slider" id="note-slider">
+                            <div class="slider-labels">
+                                <span>Tidak Penting</span>
+                                <span id="note-value">5</span>
+                                <span>Sangat Penting</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 5: Task Management -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            Seberapa penting manajemen tugas dan to-do list?
+                        </label>
+                        <div class="slider-group">
+                            <input type="range" name="task-management" min="0" max="10" value="5" class="slider" id="task-slider">
+                            <div class="slider-labels">
+                                <span>Tidak Penting</span>
+                                <span id="task-value">5</span>
+                                <span>Sangat Penting</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 6: Communication -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            Seberapa penting fitur komunikasi dan chat?
+                        </label>
+                        <div class="slider-group">
+                            <input type="range" name="communication" min="0" max="10" value="5" class="slider" id="comm-slider">
+                            <div class="slider-labels">
+                                <span>Tidak Penting</span>
+                                <span id="comm-value">5</span>
+                                <span>Sangat Penting</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="submit-btn">
+                        <span>Dapatkan Rekomendasi</span>
+                        <span class="btn-icon">→</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Loading Section -->
+        <section id="loading-section" class="loading-section hidden">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <p>Menganalisis preferensi Anda...</p>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="results-section hidden">
+            <div class="results-header">
+                <h2>Rekomendasi untuk Anda</h2>
+                <p class="subtitle">Berdasarkan analisis gaya kerja Anda, berikut adalah aplikasi yang paling sesuai:</p>
+            </div>
+
+            <div id="recommendations-container" class="recommendations-grid">
+                <!-- Recommendations will be inserted here -->
+            </div>
+
+            <div class="results-footer">
+                <button class="btn-secondary" id="retry-btn">
+                    <span>↻</span> Isi Kuesioner Lagi
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
+
